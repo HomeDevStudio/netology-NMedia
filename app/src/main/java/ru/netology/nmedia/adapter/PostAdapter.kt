@@ -2,6 +2,7 @@ package ru.netology.nmedia.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -9,19 +10,25 @@ import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.dto.Post
 
-typealias ClickListener = (Post) -> Unit
+typealias OnClickListener = (Post) -> Unit
+typealias OnRemoveListener = (Post) -> Unit
+
+interface PostListener {
+    fun onLike(post: Post)
+    fun onShare(post: Post)
+    fun onEdit(post: Post)
+    fun onRemove(post: Post)
+}
 
 class PostAdapter(
-    private val likeClickListener: ClickListener,
-    private val shareClickListener: ClickListener
+    private val listener: PostListener
 ) : ListAdapter<Post, PostViewHolder>(PostDiffItemCallback()) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): PostViewHolder = PostViewHolder(
         CardPostBinding.inflate(LayoutInflater.from(parent.context), parent, false),
-        likeClickListener,
-        shareClickListener
+        listener
     )
 
     override fun onBindViewHolder(
@@ -34,8 +41,7 @@ class PostAdapter(
 
 class PostViewHolder(
     private val binding: CardPostBinding,
-    private val likeClickListener: ClickListener,
-    private val shareClickListener: ClickListener
+    private val listener: PostListener
 ) : RecyclerView.ViewHolder(binding.root) {
     fun bind(post: Post) {
         with(binding) {
@@ -48,11 +54,35 @@ class PostViewHolder(
             viewsCount.text = formatCount(post.viewsCount)
 
             like.setOnClickListener {
-                likeClickListener(post)
+                listener.onLike(post)
             }
 
             share.setOnClickListener {
-                shareClickListener(post)
+                listener.onShare(post)
+            }
+
+            menu.setOnClickListener {
+                PopupMenu(it.context, it).apply {
+                    inflate(R.menu.post_menu)
+
+                    setOnMenuItemClickListener { item ->
+                        when (item.itemId) {
+                            R.id.remove -> {
+                                listener.onRemove(post)
+                                true
+                            }
+
+                            R.id.edit -> {
+                                listener.onEdit(post)
+                                true
+                            }
+
+                            else -> false
+                        }
+                    }
+
+                    show()
+                }
             }
         }
     }
