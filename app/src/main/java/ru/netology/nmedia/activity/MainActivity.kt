@@ -1,6 +1,7 @@
 package ru.netology.nmedia.activity
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -58,9 +59,10 @@ class MainActivity : AppCompatActivity() {
             adapter.submitList(posts)
         }
 
-        viewModel.edited.observe(this) {edited ->
-            if(edited.id != 0L) {
+        viewModel.edited.observe(this) { edited ->
+            if (edited.id != 0L) {
                 binding.content.setText(edited.content)
+                binding.editContentTopGroup.visibility = View.VISIBLE
                 AndroidUtils.showKeyboard(binding.content)
             }
         }
@@ -76,7 +78,14 @@ class MainActivity : AppCompatActivity() {
             viewModel.save(content)
             binding.content.clearFocus()
             binding.content.setText("")
+            binding.editContentTopGroup.visibility = View.GONE
+            AndroidUtils.hideKeyboard(binding.content)
+        }
 
+        binding.cancel.setOnClickListener {
+            binding.content.clearFocus()
+            binding.content.setText("")
+            binding.editContentTopGroup.visibility = View.GONE
             AndroidUtils.hideKeyboard(binding.content)
         }
     }

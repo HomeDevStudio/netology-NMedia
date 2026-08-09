@@ -11,4 +11,8 @@
     <string name="content">Текс</string>
     <string name="error_empty_text">Текст пустой!</string>
     <string name="edit">Редактировать</string>
+    <string name="save_button">Кнопка сохранения</string>
+    <string name="edit_post">Редактировать пост</string>
+    <string name="cancel_button">Кнопка редактирования</string>
+    <string name="pencil">Карандаш</string>
 </resources>

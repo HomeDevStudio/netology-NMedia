@@ -10,9 +10,6 @@ import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.dto.Post
 
-typealias OnClickListener = (Post) -> Unit
-typealias OnRemoveListener = (Post) -> Unit
-
 interface PostListener {
     fun onLike(post: Post)
     fun onShare(post: Post)
