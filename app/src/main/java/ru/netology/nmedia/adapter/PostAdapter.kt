@@ -46,13 +46,9 @@ class PostViewHolder(
             published.text = post.published
             content.text = post.content
 
-//            likeCount.text = formatCount(post.likes)
-//            like.setImageResource(if (post.likedByMe) R.drawable.ic_liked_24dp else R.drawable.ic_like_24dp)
-
             like.isChecked = post.likedByMe
             like.text = formatCount(post.likes)
 
-//            shareCount.text = formatCount(post.shareCount)
             share.text = formatCount(post.shareCount)
 
             viewsCount.text = formatCount(post.viewsCount)

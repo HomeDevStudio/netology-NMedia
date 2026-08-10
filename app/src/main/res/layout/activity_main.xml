@@ -9,106 +9,19 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/list"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/barrier_cancel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:context=".activity.MainActivity"
         tools:listitem="@layout/card_post" />
 
-    <EditText
-        android:id="@+id/content"
-        android:layout_width="0dp"
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/padding"
-        android:background="@android:color/transparent"
-        android:hint="@string/content"
-        android:importantForAutofill="no"
-        android:inputType="textMultiLine"
-        android:padding="@dimen/common_spacing"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/description_post_save"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/save"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <ImageView
-        android:id="@+id/save"
-        android:layout_width="@dimen/image_size"
-        android:layout_height="@dimen/image_size"
-        android:layout_marginEnd="@dimen/padding"
-        android:background="?selectableItemBackgroundBorderless"
-        android:contentDescription="@string/save_button"
-        app:layout_constraintBottom_toBottomOf="@id/content"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/content"
-        app:srcCompat="@drawable/ic_check_circle_24dp"
-        app:tint="?colorControlNormal" />
-
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/barrier_edit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="top"
-        app:constraint_referenced_ids="content, save" />
-
-    <View
-        android:id="@+id/line"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/grey"
-        app:layout_constraintBottom_toBottomOf="@+id/barrier_edit"
-        app:tint="?colorControlNormal" />
-
-    <ImageView
-        android:id="@+id/pencil"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_marginStart="@dimen/padding"
-        android:contentDescription="@string/pencil"
-        app:layout_constraintBottom_toTopOf="@+id/barrier_edit"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/barrier_cancel"
-        app:srcCompat="@drawable/ic_edit_24dp" />
-
-    <TextView
-        android:id="@+id/edit_content"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/padding_text"
-        android:text="@string/edit_post"
-        app:layout_constraintBottom_toTopOf="@+id/barrier_edit"
-        app:layout_constraintStart_toEndOf="@+id/pencil"
-        app:layout_constraintTop_toBottomOf="@+id/barrier_cancel" />
-
-    <ImageView
-        android:id="@+id/cancel"
-        android:layout_width="@dimen/image_size"
-        android:layout_height="@dimen/image_size"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="@dimen/padding"
-        android:layout_marginBottom="4dp"
-        android:background="?selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cancel_button"
-        app:layout_constraintBottom_toTopOf="@+id/barrier_edit"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/barrier_cancel"
-        app:srcCompat="@drawable/ic_cancel_24dp"
-        app:tint="?colorControlNormal" />
-
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/barrier_cancel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="top"
-        app:constraint_referenced_ids="pencil, edit_content, cancel" />
-
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/edit_content_top_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:constraint_referenced_ids="pencil, edit_content, cancel, line" />
+        app:srcCompat="@drawable/ic_add_24dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

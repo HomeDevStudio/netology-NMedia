@@ -15,4 +15,7 @@
     <string name="edit_post">Редактировать пост</string>
     <string name="cancel_button">Кнопка редактирования</string>
     <string name="pencil">Карандаш</string>
+    <string name="chooser_share_post">Поделиться постом</string>
+    <string name="error_empty_content">Содержимое не может быть пустым</string>
+    <string name="description_post_save">Сохранить</string>
 </resources>

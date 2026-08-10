@@ -1,9 +1,9 @@
 package ru.netology.nmedia.activity
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -13,7 +13,6 @@ import ru.netology.nmedia.adapter.PostAdapter
 import ru.netology.nmedia.adapter.PostListener
 import ru.netology.nmedia.databinding.ActivityMainBinding
 import ru.netology.nmedia.dto.Post
-import ru.netology.nmedia.util.AndroidUtils
 import ru.netology.nmedia.viewmodel.PostViewModel
 
 class MainActivity : AppCompatActivity() {
@@ -32,6 +31,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         val viewModel: PostViewModel by viewModels()
+        val postContract = registerForActivityResult(NewPostContract) { result ->
+            result ?: return@registerForActivityResult
+            viewModel.save(result)
+        }
 
         val adapter = PostAdapter(
             object : PostListener {
@@ -41,10 +44,22 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onShare(post: Post) {
                     viewModel.shareById(post.id)
+                    val intent = Intent().apply {
+                        action = Intent.ACTION_SEND
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, post.content)
+                    }
+
+                    val chooser = Intent.createChooser(
+                        intent,
+                        getString(R.string.chooser_share_post)
+                    )
+                    startActivity(chooser)
                 }
 
                 override fun onEdit(post: Post) {
                     viewModel.edit(post)
+                    postContract.launch(post.content)
                 }
 
                 override fun onRemove(post: Post) {
@@ -59,34 +74,8 @@ class MainActivity : AppCompatActivity() {
             adapter.submitList(posts)
         }
 
-        viewModel.edited.observe(this) { edited ->
-            if (edited.id != 0L) {
-                binding.content.setText(edited.content)
-                binding.editContentTopGroup.visibility = View.VISIBLE
-                AndroidUtils.showKeyboard(binding.content)
-            }
-        }
-
-        binding.save.setOnClickListener {
-            val content = binding.content.text?.toString()
-
-            if (content.isNullOrBlank()) {
-                Toast.makeText(this, R.string.error_empty_text, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            viewModel.save(content)
-            binding.content.clearFocus()
-            binding.content.setText("")
-            binding.editContentTopGroup.visibility = View.GONE
-            AndroidUtils.hideKeyboard(binding.content)
-        }
-
-        binding.cancel.setOnClickListener {
-            binding.content.clearFocus()
-            binding.content.setText("")
-            binding.editContentTopGroup.visibility = View.GONE
-            AndroidUtils.hideKeyboard(binding.content)
+        binding.add.setOnClickListener {
+            postContract.launch(null)
         }
     }
 }

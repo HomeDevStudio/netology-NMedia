@@ -14,4 +14,7 @@
     <string name="edit_post">Edit post</string>
     <string name="cancel_button">Cancel button</string>
     <string name="pencil">Pencil</string>
+    <string name="chooser_share_post">Share post</string>
+    <string name="error_empty_content">Content can`t be empty</string>
+    <string name="description_post_save">Save</string>
 </resources>
