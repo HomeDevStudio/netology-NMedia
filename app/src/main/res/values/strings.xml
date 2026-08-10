@@ -6,4 +6,8 @@
     <string name="like">Like</string>
     <string name="share">Share</string>
     <string name="Views">Views</string>
+    <string name="remove">Remove</string>
+    <string name="content">Content</string>
+    <string name="error_empty_text">Text is blank!</string>
+    <string name="edit">Edit</string>
 </resources>
