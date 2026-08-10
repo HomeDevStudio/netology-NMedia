@@ -1,6 +1,7 @@
 package ru.netology.nmedia.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.DiffUtil
@@ -15,6 +16,7 @@ interface PostListener {
     fun onShare(post: Post)
     fun onEdit(post: Post)
     fun onRemove(post: Post)
+    fun onShowVideo(post: Post)
 }
 
 class PostAdapter(
@@ -45,6 +47,12 @@ class PostViewHolder(
             author.text = post.author
             published.text = post.published
             content.text = post.content
+
+            if (post.videoURL.isNotEmpty()) {
+                videoGroup.visibility = View.VISIBLE
+            } else {
+                videoGroup.visibility = View.GONE
+            }
 
             like.isChecked = post.likedByMe
             like.text = formatCount(post.likes)
@@ -83,6 +91,10 @@ class PostViewHolder(
 
                     show()
                 }
+            }
+
+            videoPreview.setOnClickListener {
+                listener.onShowVideo(post)
             }
         }
     }

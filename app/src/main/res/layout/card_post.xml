@@ -68,6 +68,31 @@
         app:layout_constraintTop_toBottomOf="@+id/barrier_header"
         tools:text="@sample/posts.json/data/content" />
 
+    <ImageView
+        android:id="@+id/videoPreview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/rutube"
+        app:layout_constraintTop_toBottomOf="@+id/content" />
+
+    <ImageView
+        android:id="@+id/play"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:src="@drawable/play_24dp"
+        app:layout_constraintBottom_toBottomOf="@+id/videoPreview"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/videoPreview" />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/videoGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:constraint_referenced_ids="videoPreview, play"
+        tools:visibility="visible" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/like"
         style="@style/Widget.AppTheme.IconButton"
@@ -79,7 +104,7 @@
         app:icon="@drawable/ic_like_selector"
         app:iconTint="@color/like_selector"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/content" />
+        app:layout_constraintTop_toBottomOf="@id/videoPreview" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/share"
@@ -90,7 +115,7 @@
         android:contentDescription="@string/share"
         app:icon="@drawable/ic_share_24dp"
         app:layout_constraintStart_toEndOf="@id/like"
-        app:layout_constraintTop_toBottomOf="@id/content" />
+        app:layout_constraintTop_toBottomOf="@id/videoPreview" />
 
     <ImageView
         android:id="@+id/views"
@@ -101,7 +126,7 @@
         android:contentDescription="@string/Views"
         android:src="@drawable/ic_visibility_24dp"
         app:layout_constraintEnd_toStartOf="@id/viewsCount"
-        app:layout_constraintTop_toBottomOf="@id/content" />
+        app:layout_constraintTop_toBottomOf="@id/videoPreview" />
 
     <TextView
         android:id="@+id/viewsCount"
