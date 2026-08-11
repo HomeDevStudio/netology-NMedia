@@ -83,6 +83,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.cancel.setOnClickListener {
+            viewModel.cancel()
             binding.content.clearFocus()
             binding.content.setText("")
             binding.editContentTopGroup.visibility = View.GONE
