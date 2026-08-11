@@ -19,6 +19,8 @@ class PostRepositoryInMemory : PostRepository {
         )
     }.reversed()
 
+    private var nextId = getId()
+
     private val data = MutableLiveData(posts)
 
     override fun getData(): LiveData<List<Post>> = data
@@ -47,4 +49,34 @@ class PostRepositoryInMemory : PostRepository {
         }
         data.value = posts
     }
+
+    override fun removeById(id: Long) {
+        posts = posts.filter { it.id != id }
+        data.value = posts
+    }
+
+    override fun save(post: Post) {
+        if (post.id == 0L) {
+            posts = listOf(
+                post.copy(
+                    id = nextId++,
+                    author = "Me",
+                    likes = 0,
+                    likedByMe = false,
+                    published = "Now"
+                )
+            ) + posts
+        } else {
+            posts = posts.map {
+                if (it.id == post.id) {
+                    it.copy(content = post.content)
+                } else {
+                    it
+                }
+            }
+        }
+        data.value = posts
+    }
+
+    private fun getId() = (posts.maxByOrNull { it.id }?.id ?: 0L) + 1L
 }
