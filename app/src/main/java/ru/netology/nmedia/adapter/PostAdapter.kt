@@ -16,6 +16,7 @@ interface PostListener {
     fun onShare(post: Post)
     fun onEdit(post: Post)
     fun onRemove(post: Post)
+    fun onShowPost(post: Post)
     fun onShowVideo(post: Post)
 }
 
@@ -91,6 +92,17 @@ class PostViewHolder(
 
                     show()
                 }
+            }
+            author.setOnClickListener {
+                listener.onShowPost(post)
+            }
+
+            published.setOnClickListener {
+                listener.onShowPost(post)
+            }
+
+            content.setOnClickListener {
+                listener.onShowPost(post)
             }
 
             videoPreview.setOnClickListener {
