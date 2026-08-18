@@ -19,16 +19,17 @@ class NewPostFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val binding = FragmentNewPostBinding.inflate(layoutInflater)
-
         val text = arguments?.getString(CONTENT_KEY)
-        binding.edit.setText(text)
+        with(binding) {
+            edit.setText(text)
 
-        binding.ok.setOnClickListener {
-            if (!binding.edit.text.isNullOrBlank()) {
-                val content = binding.edit.text.toString()
-                viewModel.save(content)
+            ok.setOnClickListener {
+                if (!edit.text.isNullOrBlank()) {
+                    val content = edit.text.toString()
+                    viewModel.save(content)
+                }
+                findNavController().navigateUp()
             }
-            findNavController().navigateUp()
         }
         return binding.root
     }

@@ -4,8 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
+import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.FragmentPostBinding
 import ru.netology.nmedia.fragment.FeedFragment.Companion.idArg
 import ru.netology.nmedia.viewmodel.PostViewModel
@@ -34,10 +37,37 @@ class PostFragment : Fragment() {
 
                 like.isChecked = post.likedByMe
                 like.text = formatCount(post.likes)
-
                 share.text = formatCount(post.shareCount)
-
                 viewsCount.text = formatCount(post.viewsCount)
+
+                menu.setOnClickListener {
+                    PopupMenu(it.context, it).apply {
+                        inflate(R.menu.post_menu)
+
+                        setOnMenuItemClickListener { item ->
+                            when (item.itemId) {
+                                R.id.remove -> {
+                                    viewModel.removeById(postId)
+                                    findNavController().navigateUp()
+                                    true
+                                }
+
+                                R.id.edit -> {
+                                    viewModel.edit(post)
+                                    findNavController().navigate(
+                                        R.id.action_postFragment_to_editFragment,
+                                        Bundle().apply {
+                                            contentArg = content.text.toString()
+                                        })
+                                    true
+                                }
+
+                                else -> false
+                            }
+                        }
+                        show()
+                    }
+                }
             }
         }
         return binding.root
@@ -52,5 +82,12 @@ class PostFragment : Fragment() {
         } else {
             count.toString()
         }
+    }
+
+    companion object {
+        private const val CONTENT = "content"
+        var Bundle.contentArg: String?
+            set(value) = putString(CONTENT, value)
+            get() = getString(CONTENT)
     }
 }
