@@ -11,7 +11,6 @@ import ru.netology.nmedia.fragment.FeedFragment.Companion.idArg
 import ru.netology.nmedia.viewmodel.PostViewModel
 
 class PostFragment : Fragment() {
-    //    private var postId: Long? = null
     private val viewModel: PostViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -41,7 +40,6 @@ class PostFragment : Fragment() {
                 viewsCount.text = formatCount(post.viewsCount)
             }
         }
-
         return binding.root
     }
 
