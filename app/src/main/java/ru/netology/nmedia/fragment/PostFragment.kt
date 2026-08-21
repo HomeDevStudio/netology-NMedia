@@ -37,7 +37,13 @@ class PostFragment : Fragment() {
 
                 like.isChecked = post.likedByMe
                 like.text = formatCount(post.likes)
+                like.setOnClickListener {
+                    viewModel.likeById(post.id)
+                }
                 share.text = formatCount(post.shareCount)
+                share.setOnClickListener {
+                    viewModel.shareById(post.id)
+                }
                 viewsCount.text = formatCount(post.viewsCount)
 
                 menu.setOnClickListener {
