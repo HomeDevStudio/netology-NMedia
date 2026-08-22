@@ -7,7 +7,7 @@ data class Post(
     val published: String,
     val likes: Int = 0,
     val likedByMe: Boolean = false,
-    val shareCount: Int,
-    val viewsCount: Int,
+    val shareCount: Int = 0,
+    val viewsCount: Int = 0,
     val videoURL: String
 )
