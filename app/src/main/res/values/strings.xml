@@ -6,4 +6,18 @@
     <string name="like">Like</string>
     <string name="share">Share</string>
     <string name="Views">Views</string>
+    <string name="remove">Remove</string>
+    <string name="content">Content</string>
+    <string name="error_empty_text">Text is blank!</string>
+    <string name="edit">Edit</string>
+    <string name="save_button">Save button</string>
+    <string name="edit_post">Edit post</string>
+    <string name="cancel_button">Cancel button</string>
+    <string name="pencil">Pencil</string>
+    <string name="chooser_share_post">Share post</string>
+    <string name="error_empty_content">Content can`t be empty</string>
+    <string name="description_post_save">Save</string>
+    <string name="notification_user_liked">User %1$s liked %2$s\'s post</string>
+    <string name="channel_remote_name">Server notifications</string>
+    <string name="channel_remote_description">Notifications from remote server</string>
 </resources>
