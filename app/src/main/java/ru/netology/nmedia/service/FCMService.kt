@@ -50,6 +50,13 @@ class FCMService : FirebaseMessagingService() {
                 )
             )
 
+            Action.POST.toString() -> handlePost(
+                gson.fromJson(
+                    message.data[content],
+                    Post::class.java
+                )
+            )
+
             else -> Log.w(TAG, "Unknown action: ${message.data[action]}")
         }
     }
@@ -70,6 +77,22 @@ class FCMService : FirebaseMessagingService() {
         notify(notification)
     }
 
+    private fun handlePost(post: Post) {
+        val notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(
+                getString(
+                    R.string.notification_user_post,
+                    post.userName
+                )
+            )
+            .setContentText(post.content)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .build()
+
+        notify(notification)
+    }
+
     private fun notify(notification: Notification) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
@@ -80,7 +103,7 @@ class FCMService : FirebaseMessagingService() {
 }
 
 enum class Action {
-    LIKE
+    LIKE, POST
 }
 
 data class Like(
@@ -88,4 +111,9 @@ data class Like(
     val userName: String,
     val postId: Long,
     val postAuthor: String,
+)
+
+data class Post(
+    val userName: String,
+    val content: String
 )
